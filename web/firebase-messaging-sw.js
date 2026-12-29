@@ -1,4 +1,3 @@
-// Мора да биде пред importScripts
 self.addEventListener('notificationclick', (event) => {
   event.stopImmediatePropagation();
   event.notification.close();
