@@ -15,7 +15,6 @@ class NotificationService {
     final token = await messaging.getToken(vapidKey: kIsWeb ? _vapidKey : null);
     debugPrint('FCM token: $token');
 
-    // Апликацијата е отворена
     FirebaseMessaging.onMessage.listen((message) {
       messengerKey.currentState?.showSnackBar(SnackBar(
         content: Text(message.notification?.title ?? 'Рецепт на денот'),
@@ -23,7 +22,6 @@ class NotificationService {
       ));
     });
 
-    // Клик на нотификација
     FirebaseMessaging.onMessageOpenedApp.listen((_) => _openRandom());
     if (await messaging.getInitialMessage() != null ||
         Uri.base.queryParameters['random'] == '1') {
